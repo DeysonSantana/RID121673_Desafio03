@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNC - Board de Tarefas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/main.css">
+
+    <script src="scripts/main.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Board de tarefas</h1>
+    </header>
+
+    <main>
+        <section class="add-task-form-container">
+            <form id="add-task-form">
+                <div class="input-group">
+                    <label for="task-title-input">Nome da tarefa</label>
+                    <input type="text" id="task-title-input" placeholder="Implementar tela de listagem..." required>
+                </div>
+                <div class="input-group">
+                    <label for="task-label-input">Etiqueta</label>
+                    <input type="text" id="task-label-input" placeholder="frontend">
+                </div>
+                <button type="submit" title="Adicionar tarefa">+</button>
+            </form>
+        </section>
+
+        <section class="task-board-container">
+            <div id="task-list" class="task-list">
+                <!-- As tarefas serão inseridas aqui dinamicamente pelo JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="task-summary">
+            <p id="completed-tasks-summary">0 tarefas concluídas</p>
+        </div>
+    </footer>
+
+</body>
+</html>

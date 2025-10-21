@@ -1,0 +1,223 @@
+
+/* RESET E VARIÁVEIS GLOBAIS */
+
+:root {
+    --primary-color: #2575fc;
+    --secondary-color: #6a11cb;
+    --background-color: #f0f2f5;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --text-light-color: #888;
+    --success-color: #28a745;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --font-main: 'Rubik', sans-serif;
+    --label-bg-color: #e7f3ff;
+    --label-text-color: #0052cc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    font-size: 1.6rem;
+}
+
+/* LAYOUT PRINCIPAL */
+
+
+header, main, footer {
+    width: 100%;
+    padding: 2rem;
+}
+
+header {
+    background-color: var(--card-background);
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+footer {
+    background-color: var(--card-background);
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    font-weight: 500;
+    color: var(--text-light-color);
+}
+
+/* COMPONENTES */
+
+h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+}
+
+/* Formulário de Adição de Tarefa */
+.add-task-form-container {
+    margin-bottom: 3rem;
+}
+
+#add-task-form {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.input-group {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text-light-color);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1.6rem;
+    font-family: var(--font-main);
+}
+
+#add-task-form button {
+    padding: 0;
+    width: 4.6rem;
+    height: 4.6rem;
+    border: none;
+    background: var(--primary-color);
+    color: white;
+    font-size: 3rem;
+    font-weight: 300;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    line-height: 4.6rem; /* Centraliza o '+' verticalmente */
+}
+
+#add-task-form button:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Lista de Tarefas */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.task-item {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex-grow: 1;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.task-name {
+    font-size: 1.8rem;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.task-label {
+    background-color: var(--label-bg-color);
+    color: var(--label-text-color);
+    padding: 0.4rem 1rem;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.task-date {
+    font-size: 1.3rem;
+    color: var(--text-light-color);
+}
+
+.task-actions .complete-btn {
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--primary-color);
+    background-color: transparent;
+    color: var(--primary-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.task-actions .complete-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Estilos para a tarefa concluída */
+.task-item.completed {
+    opacity: 0.6;
+}
+
+.task-item.completed .task-name {
+    text-decoration: line-through;
+}
+
+.task-actions .complete-btn {
+    display: block;
+}
+
+.task-item.completed .task-actions .complete-btn {
+    display: none;
+}
+
+.task-actions .check-icon {
+    display: none;
+    width: 32px;
+    height: 32px;
+    fill: var(--success-color);
+}
+
+.task-item.completed .task-actions .check-icon {
+    display: block;
+}
