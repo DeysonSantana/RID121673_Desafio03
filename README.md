@@ -31,4 +31,5 @@ O layout do projeto pode ser visualizado no Figma:
 - JavaScript
 
 ---
-Projeto desenvolvido para fins educacionais no Curso DNC.
+
+Projeto desenvolvido por Deyson Santana para fins educacionais no Curso DNC.
